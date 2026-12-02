@@ -16,7 +16,6 @@ from urllib.request import Request, urlopen
 import numpy as np
 from scipy.optimize import Bounds, LinearConstraint, milp
 
-from chips import compare_weeks
 from market import audit, incorporate
 from strategy import rotation, challenger, route
 
@@ -585,8 +584,6 @@ def forecast(args, boot, fixtures, archives, warnings):
     means = np.array([pts.mean(axis=0) for pts in points])
     paths = {name: route(team, players, means, week_ids) for name, team in squads.items()
              if name in output_plans and not args.free_hit and not args.wildcard}
-    chip_timing = {name: compare_weeks(team, players, points, minutes, week_ids, boot["chips"], solve, lineup)
-                  for name, team in squads.items() if args.chip_timing and name in output_plans}
     independent = challenger(archives, history, players)
     fixture_counts = Counter(t for fix in fixtures if fix["event"] == week_ids[0]
                              for t in (fix["team_h"], fix["team_a"]))
@@ -610,7 +607,7 @@ def forecast(args, boot, fixtures, archives, warnings):
                 deadline_utc=event["deadline_time"], as_of_utc=now.isoformat(),
                 rounds=[e["id"] for e in weeks], archive_final_gw=coverage,
                 live_history_rounds=used, simulations=args.draws,
-                chip_timing=chip_timing, transfer_paths=paths, accounts=output_plans, players=results, market=market_details)
+                transfer_paths=paths, accounts=output_plans, players=results, market=market_details)
 
 
 def score_snapshot(snapshot, boot):
@@ -639,20 +636,6 @@ def score_snapshot(snapshot, boot):
         if mask.any():
             reliability.append(dict(count=int(mask.sum()), predicted=round(float(probs[mask].mean()), 4),
                                     observed=round(float((actual[mask] >= 6).mean()), 4)))
-    # Score the same single-fixture threshold as the forecast, including doubles.
-    sixty = []
-    for row, forecast_row in zip(forecast_rows, pred):
-        appearance = official[row["id"]]
-        match_minutes = [stat["value"] for fixture in appearance["explain"]
-                         for stat in fixture["stats"] if stat["identifier"] == "minutes"]
-        sixty.append((forecast_row["p60"], max(match_minutes, default=0) >= 60))
-    calibration = []
-    for low in range(0, 100, 10):
-        bucket = [(p,y) for p,y in sixty if low/100 <= p < (low+10)/100 or (low==90 and p==1)]
-        if bucket:
-            calibration.append(dict(min_percent=low, n=len(bucket),
-                                    predicted=float(np.mean([p for p,y in bucket])),
-                                    observed=float(np.mean([y for p,y in bucket]))))
     paired = [(row["challenger_xpts"], pred[i]["xpts"], actual[i])
               for i,row in enumerate(forecast_rows) if row.get("challenger_xpts") is not None]
     comparison = {}
@@ -660,7 +643,7 @@ def score_snapshot(snapshot, boot):
         other, primary, outcome = np.asarray(paired).T
         comparison = dict(n=len(paired), simulation_mae=float(np.abs(primary-outcome).mean()),
                           challenger_mae=float(np.abs(other-outcome).mean()))
-    return dict(gw=gw, evaluated_players=len(actual), model_comparison=comparison, reliability_60_minutes=calibration,
+    return dict(gw=gw, evaluated_players=len(actual), model_comparison=comparison,
                 mae=round(float(np.abs(actual - [r["xpts"] for r in pred]).mean()), 4),
                 brier_6_plus=round(float(np.square((actual >= 6) - probs).mean()), 4),
                 coverage_p10_to_p90=round(float(((actual >= quantiles[:, 0])
@@ -671,7 +654,6 @@ def score_snapshot(snapshot, boot):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=["forecast", "backtest", "score", "market-audit"])
-    parser.add_argument("--chip-timing", action="store_true", help="Compare chip gains across the forecast horizon")
     parser.add_argument("--gw", type=int)
     parser.add_argument("--horizon", type=int, choices=range(1, 7), default=5)
     parser.add_argument("--draws", type=int, default=5000)
