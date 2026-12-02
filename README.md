@@ -1,8 +1,8 @@
-# Mr Z Fantasy Squad
+# Mr Zeddd Fantasy Squad
 
 **Should you make the transfer, or is the free transfer worth more next week?**
 
-Give Mr Z Fantasy Squad a screenshot of your Fantasy Premier League team. Get a starting XI, captain, vice-captain, bench order and transfer recommendation based on the squad you actually own. See the expected points behind a close call and the team news that could change it.
+Give Mr Zeddd Fantasy Squad a screenshot of your Fantasy Premier League team. Get a starting XI, captain, vice-captain, bench order and transfer recommendation based on the squad you actually own. See the expected points behind a close call and the team news that could change it.
 
 **Built for FPL managers by Ziad Samer Abbas.** Use it as a conversational agent skill or run the Python forecast engine directly.
 
