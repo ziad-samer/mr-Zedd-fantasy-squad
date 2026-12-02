@@ -1,0 +1,15 @@
+# Forecast accuracy
+
+| Season | GW | Forecast UTC | Official deadline UTC | Players in snapshot | Status | Points MAE | Brier (6+ points) |
+|---|---:|---|---|---:|---|---:|---:|
+| 2026/27 | 13 | Dec 1, 18:25:33 | Dec 1, 18:30 | 675 | Awaiting final FPL results | — | — |
+
+The [GW13 forecast](GW13-2026.json.gz) was recovered from a saved pre-deadline run and published here after the deadline. It contains player-level predictions only. Future rounds should be committed before their deadlines. Keep the first published snapshot for each round immutable.
+
+After FPL marks a round finished, decompress its JSON and run:
+
+```sh
+python fpl.py score --snapshot forecast.json --output results.json
+```
+
+MAE is the average absolute error in points. Brier measures squared probability error for scoring six or more points. Lower values are better. Evaluate selectable players matched to official results. The score output includes interval coverage, both models' errors on shared observations, and the predicted and observed rates of reaching 60 minutes in a fixture by probability band. Publish per-round denominators and calibration counts alongside results. Blank result cells indicate pending evaluation.

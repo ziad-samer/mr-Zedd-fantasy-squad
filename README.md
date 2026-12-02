@@ -6,6 +6,26 @@ Give Mr Z Fantasy Squad a screenshot of your Fantasy Premier League team. Get a 
 
 **Built for FPL managers by Ziad Samer Abbas.** Use it as a conversational agent skill or run the Python forecast engine directly.
 
+## Install
+
+**[Download for Claude](https://raw.githubusercontent.com/ziad-samer/mr-Zedd-fantasy-squad/main/mr-z-fantasy-squad.zip)** · **[Install in Codex](#install-in-codex)** · **[Live accuracy record](ACCURACY.md)**
+
+In Claude, open **Customize → Skills → Create skill → Upload a skill**, upload the linked ZIP and enable it. Use an environment with Python execution, NumPy, SciPy and network access to the public data sources. Attach your Transfers screenshot and ask for your next gameweek plan.
+
+### Install in Codex
+
+Paste this into Codex:
+
+> Install the skill from https://github.com/ziad-samer/mr-Zedd-fantasy-squad in this project. Extract the published mr-z-fantasy-squad.zip into .agents/skills/ so that .agents/skills/mr-z-fantasy-squad/SKILL.md exists. Install its requirements in the project Python environment and check python fpl.py --help from the skill directory.
+
+### Which week should I use a chip?
+
+```sh
+python fpl.py forecast --squad team.json --horizon 6 --chip-timing --output plan.json
+```
+
+Read each account’s `chip_timing` table for chip, week and projected gain. Set `available_chips` on your squad with any of `free_hit`, `wildcard`, `triple_captain`, `bench_boost` (an empty list means all used). Without it, the output is conditional on ownership. The simulator holds the original squad and prices fixed for the baseline. Free Hit benefits last one week; Wildcard benefits run to the end of the horizon. The best week for each chip uses discounted gains. Compare chips independently; check conflicting weeks and chip inventory across reset windows before playing. Full sale prices and bank are required for rebuilds.
+
 ## One player, two different decisions
 
 Imagine a midfielder you want costs **£7.0m**, and the player you would sell brings in **£5.0m**. Both managers like the same fixture. Their best options depend on what it takes to fund the move.
