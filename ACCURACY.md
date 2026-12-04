@@ -2,7 +2,8 @@
 
 | Season | GW | Forecast UTC | Official deadline UTC | Players in snapshot | Status | Points MAE | Brier (6+ points) |
 |---|---:|---|---|---:|---|---:|---:|
-| 2026/27 | 13 | Dec 1, 18:25:33 | Dec 1, 18:30 | 675 | Awaiting final FPL results | — | — |
+| 2026/27 | 13 | Dec 1, 18:25:33 | Dec 1, 18:30 | 675 | [Scored · 675 evaluated](GW13-2026-score.json) | 0.9970 | 0.0565 |
+| 2026/27 | [14](GW14-2026.json.gz) | Dec 4, 18:03:03 | Dec 5, 11:00 | 677 | Awaiting final FPL results | — | — |
 
 The [GW13 forecast](GW13-2026.json.gz) was recovered from a saved pre-deadline run and published here after the deadline. It contains player-level predictions only. Future rounds should be committed before their deadlines. Keep the first published snapshot for each round immutable.
 
