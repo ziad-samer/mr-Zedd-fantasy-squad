@@ -4,6 +4,7 @@
 |---|---:|---|---|---:|---|---:|---:|
 | 2026/27 | 13 | Dec 1, 18:25:33 | Dec 1, 18:30 | 675 | [Scored · 675 evaluated](GW13-2026-score.json) | 0.9970 | 0.0565 |
 | 2026/27 | [14](GW14-2026.json.gz) | Dec 4, 18:03:03 | Dec 5, 11:00 | 677 | [Scored · 677 evaluated](GW14-2026-score.json) | 1.1071 | 0.0659 |
+| 2026/27 | [15](GW15-2026.json.gz) | Dec 11, 17:38:18 | Dec 12, 13:30 | 679 | Awaiting final FPL results | — | — |
 
 The [GW13 forecast](GW13-2026.json.gz) was recovered from a saved pre-deadline run and published here after the deadline. It contains player-level predictions only. Future rounds should be committed before their deadlines. Keep the first published snapshot for each round immutable.
 
