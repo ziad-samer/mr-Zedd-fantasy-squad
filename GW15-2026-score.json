@@ -1,0 +1,86 @@
+{
+  "gw": 15,
+  "evaluated_players": 679,
+  "model_comparison": {
+    "n": 679,
+    "simulation_mae": 1.1474079528718706,
+    "challenger_mae": 1.2280265095729015
+  },
+  "mae": 1.1474,
+  "brier_6_plus": 0.0687,
+  "coverage_p10_to_p90": 0.9264,
+  "reliability_6_plus": [
+    {
+      "count": 466,
+      "predicted": 0.0235,
+      "observed": 0.0172
+    },
+    {
+      "count": 165,
+      "predicted": 0.1698,
+      "observed": 0.2303
+    },
+    {
+      "count": 48,
+      "predicted": 0.309,
+      "observed": 0.3125
+    }
+  ],
+  "warnings": [],
+  "reliability_60_minutes": [
+    {
+      "min_percent": 0,
+      "n": 352,
+      "predicted": 0.03181704545454545,
+      "observed": 0.014204545454545454
+    },
+    {
+      "min_percent": 10,
+      "n": 43,
+      "predicted": 0.15382790697674417,
+      "observed": 0.16279069767441862
+    },
+    {
+      "min_percent": 20,
+      "n": 40,
+      "predicted": 0.24522,
+      "observed": 0.275
+    },
+    {
+      "min_percent": 30,
+      "n": 27,
+      "predicted": 0.34557037037037036,
+      "observed": 0.5555555555555556
+    },
+    {
+      "min_percent": 40,
+      "n": 33,
+      "predicted": 0.45021212121212123,
+      "observed": 0.5757575757575758
+    },
+    {
+      "min_percent": 50,
+      "n": 39,
+      "predicted": 0.5454564102564102,
+      "observed": 0.5641025641025641
+    },
+    {
+      "min_percent": 60,
+      "n": 30,
+      "predicted": 0.6484,
+      "observed": 0.8
+    },
+    {
+      "min_percent": 70,
+      "n": 42,
+      "predicted": 0.7408714285714286,
+      "observed": 0.7857142857142857
+    },
+    {
+      "min_percent": 80,
+      "n": 73,
+      "predicted": 0.8339123287671233,
+      "observed": 0.958904109589041
+    }
+  ]
+}
